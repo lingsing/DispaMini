@@ -22,7 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var panel: NSWindow = {
         let window = NSWindow(contentViewController: NSHostingController(rootView: ContentView(model: model)))
         window.styleMask = [.titled, .closable, .miniaturizable]
-        window.title = "Dispa"
+        window.title = "Dispa Mini"
         window.titlebarAppearsTransparent = true
         window.isReleasedWhenClosed = false
         window.collectionBehavior = [.moveToActiveSpace]
@@ -34,9 +34,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.regular)
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item?.button {
-            button.image = NSImage(systemSymbolName: "scope", accessibilityDescription: "Dispa")
+            button.image = NSImage(systemSymbolName: "display.2", accessibilityDescription: "Dispa Mini")
             button.image?.isTemplate = true
-            button.toolTip = "Open Dispa"
+            button.toolTip = "Open Dispa Mini"
             button.target = self
             button.action = #selector(showPanel)
         }

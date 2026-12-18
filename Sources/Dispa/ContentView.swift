@@ -7,20 +7,20 @@ struct ContentView: View {
 
     private var positionHint: String {
         guard let position = model.current?.macPosition else { return "Connect a display to save a layout." }
-        if position == .top { return "Mac above the display. Only Left, Below and Right can be saved." }
+        if position == .top { return "主屏在上方。仅支持保存左、下、右三个位置。" }
         return position.macPositionLabel
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Align Displays").font(.title.bold())
-                Text(model.memory == nil ? "Connect one external display in extended mode." :
-                     "Mac  ·  " + (model.targetDisplay?.name ?? "External Display"))
+                Text("双屏对齐").font(.title.bold())
+                Text(model.memory == nil ? "请连接两台外接显示器并关闭镜像。" :
+                     "主屏 " + (model.referenceDisplay?.name ?? "") + " → " + (model.targetDisplay?.name ?? "External Display"))
                     .lineLimit(1).foregroundStyle(.secondary)
             }
             Button(action: model.start) {
-                Label("Align", systemImage: "scope")
+                Label("开始对齐", systemImage: "scope")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 42)
                     .foregroundStyle(scheme == .dark ? Color.black : .white)
@@ -32,7 +32,7 @@ struct ContentView: View {
             .opacity(model.memory == nil ? 0.4 : 1)
             Divider()
             HStack {
-                Text("Mac Position").font(.headline)
+                Text("主屏相对副屏的位置").font(.headline)
                 Spacer()
                 if let current = model.current,
                    let stored = model.memory?.layouts[current.macPosition], stored != current {

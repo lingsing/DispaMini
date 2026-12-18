@@ -8,7 +8,7 @@ echo "Building Dispa (release)..."
 swift build -c release
 
 BIN_PATH="$(swift build -c release --show-bin-path)/Dispa"
-APP_DIR="$ROOT_DIR/build/Dispa.app"
+APP_DIR="$ROOT_DIR/build/DispaMini.app"
 CONTENTS_DIR="$APP_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 
@@ -27,14 +27,15 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>Dispa</string>
+    <key>CFBundleIconFile</key><string>Dispa.icns</string>
     <key>CFBundleIdentifier</key>
-    <string>com.yuhangx.DisplayAlign</string>
+    <string>io.github.lingsing.DispaMini</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Dispa</string>
+    <string>Dispa Mini</string>
     <key>CFBundleDisplayName</key>
-    <string>Dispa</string>
+    <string>Dispa Mini</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -49,6 +50,8 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
 </plist>
 EOF
 
+mkdir -p "$CONTENTS_DIR/Resources"
+bash scripts/icon.sh "$ROOT_DIR/build" "$CONTENTS_DIR/Resources"
 codesign --force --deep --sign - "$APP_DIR"
 
 echo "Built app bundle: $APP_DIR"

@@ -13,8 +13,8 @@ final class AppViewModel: ObservableObject {
     private lazy var controller = CrossScreenOverlayController(viewModel: self)
     private var pairKey: String?
 
-    var referenceDisplay: DisplayInfo? { displays.first { $0.isBuiltIn } }
-    var targetDisplay: DisplayInfo? { displays.first { !$0.isBuiltIn } }
+    var referenceDisplay: DisplayInfo? { displays.first { $0.isMain } }
+    var targetDisplay: DisplayInfo? { displays.first { !$0.isMain } }
     var canUndo: Bool { !displayManager.undoStack.isEmpty }
     var current: AlignmentSpec? {
         guard memory != nil, let a = referenceDisplay, let b = targetDisplay else { return nil }
@@ -24,9 +24,9 @@ final class AppViewModel: ObservableObject {
     func refresh() {
         let live = displayManager.fetchPhysicalDisplays()
         let key: String? = {
-            guard live.count == 2, let a = live.first(where: { $0.isBuiltIn }),
-                  let b = live.first(where: { !$0.isBuiltIn }), a.isMain != b.isMain,
-                  live.allSatisfy({ CGDisplayIsInMirrorSet($0.id) == 0 }) else { return nil }
+            guard live.count == 2, let a = live.first(where: { $0.isMain }),
+                  let b = live.first(where: { !$0.isMain }), a.isMain != b.isMain,
+                  live.allSatisfy({ !$0.isBuiltIn && !$0.isSimulated && CGDisplayIsInMirrorSet($0.id) == 0 }) else { return nil }
             return [a,b].map { screen in
                 let id = screen.id
                 return "\(CGDisplayVendorNumber(id))-\(CGDisplayModelNumber(id))-\(CGDisplaySerialNumber(id))-\(Int(CGDisplayRotation(id)))"

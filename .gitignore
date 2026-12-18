@@ -34,3 +34,5 @@ DerivedData/
 .idea/
 *.swp
 *~
+
+*.log

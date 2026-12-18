@@ -63,7 +63,7 @@ struct EdgeOverlayView: View {
                         }
                     }
                     VStack(spacing: 13) {
-                        Text(reference ? "Mac  ·  \(Int((anchor * 100).rounded()))%" : model.targetDisplay?.name ?? "External Display")
+                        Text(reference ? "主屏  ·  \(Int((anchor * 100).rounded()))%" : model.targetDisplay?.name ?? "External Display")
                             .foregroundStyle(tint).font(.headline)
                         if reference {
                             Text("Line up the guide on the other display with the crosshair.")
@@ -72,7 +72,7 @@ struct EdgeOverlayView: View {
                         } else if session.hit == .corner {
                             Text("Move away from the corner to select an edge.").foregroundStyle(.white)
                         } else {
-                            Text("Move the pointer to the edge nearest your Mac.")
+                            Text("将指针移到副屏靠近主屏的边缘。")
                         }
                         Text("Arrow keys or scroll to move · Space to center · Esc to cancel")
                             .font(.body).foregroundStyle(.secondary)
